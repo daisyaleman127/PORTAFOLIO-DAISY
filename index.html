@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -115,7 +116,7 @@
             display: inline-flex;
             align-items: center;
             gap: 15px;
-            color: var(--gold);
+            color: #92764e;
             text-transform: uppercase;
             letter-spacing: 5px;
             font-size: 10px;
@@ -260,8 +261,6 @@
             isolation: isolate;
         }
 
-        /* IMAGE 01: GOLDEN WAVES */
-
         .hero::before {
             content: '';
             position: absolute;
@@ -294,7 +293,7 @@
         }
 
         .hero-label {
-            color: var(--gold);
+            color: #92764e;
             text-transform: uppercase;
             letter-spacing: 6px;
             font-size: 11px;
@@ -304,7 +303,7 @@
 
         .hero-text h1 {
             font-family: var(--script);
-            font-size: clamp(100px, 15vw, 195px);
+            font-size: clamp(90px, 13vw, 180px);
             font-weight: 400;
             line-height: 0.95;
             color: var(--brown);
@@ -353,8 +352,8 @@
         }
 
         .button:hover {
-            background: var(--gold);
-            border-color: var(--gold);
+            background: #92764e;
+            border-color: #92764e;
             transform: translateY(-4px);
             box-shadow: var(--shadow);
         }
@@ -368,40 +367,60 @@
             color: white;
         }
 
+        /* =========================================
+           MAIN PORTRAIT - FIXED
+           Full image without cutting the face
+        ========================================= */
+
         .hero-image {
             position: relative;
-            padding: 15px;
-            max-width: 430px;
+            padding: 13px;
+            max-width: 400px;
             width: 100%;
             margin: auto;
         }
 
         .portrait-frame {
-            height: 540px;
+            position: relative;
+            width: 100%;
+            aspect-ratio: 471 / 824;
             overflow: hidden;
-            border-radius: 50% 50% 45% 45% / 35% 35% 35% 35%;
+
+            border-radius: 48% 48% 5px 5px /
+                           18% 18% 5px 5px;
+
             border: 6px solid var(--white);
             outline: 1px solid var(--gold);
+
+            background: #c6b49d;
             box-shadow: 0 30px 80px #493b2f25;
         }
 
         .portrait-frame img {
+            display: block;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center;
-            transition: transform 0.8s;
+
+            /* FIX: SHOW THE COMPLETE PHOTOGRAPH */
+
+            object-fit: contain;
+            object-position: center center;
+
+            transition: filter 0.5s;
         }
 
         .portrait-frame:hover img {
-            transform: scale(1.045);
+            filter: brightness(1.035);
         }
 
         .portrait-outline {
             position: absolute;
             inset: 0;
             border: 1px solid var(--gold);
-            border-radius: 50% / 38%;
+
+            border-radius: 48% 48% 10px 10px /
+                           18% 18% 10px 10px;
+
             pointer-events: none;
         }
 
@@ -472,6 +491,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             transition: 0.5s;
         }
 
@@ -495,7 +515,7 @@
 
         .card-index {
             display: block;
-            color: var(--gold);
+            color: #92764e;
             font-size: 10px;
             letter-spacing: 3px;
             margin-bottom: 8px;
@@ -700,6 +720,7 @@
 
         .activity-card {
             position: relative;
+            min-width: 0;
         }
 
         .activity-card:nth-child(2) {
@@ -725,6 +746,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 35%;
             transition: transform 0.7s;
         }
 
@@ -759,7 +781,7 @@
         }
 
         .activity-category {
-            color: var(--gold);
+            color: #92764e;
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 3px;
@@ -842,7 +864,8 @@
         .skill-card {
             background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 100px 100px 8px 8px / 65px 65px 8px 8px;
+            border-radius: 100px 100px 8px 8px /
+                           65px 65px 8px 8px;
             padding: 40px 25px;
             min-height: 300px;
             text-align: center;
@@ -949,7 +972,7 @@
         }
 
         .contact-label {
-            color: var(--gold);
+            color: #92764e;
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 5px;
@@ -1017,7 +1040,7 @@
             display: block;
             font-size: 10px;
             text-transform: uppercase;
-            color: var(--gold);
+            color: #92764e;
             letter-spacing: 2px;
         }
 
@@ -1032,40 +1055,61 @@
             color: var(--gold);
         }
 
+        /* =========================================
+           CONTACT PORTRAIT - FIXED
+           No more cropped head or body
+        ========================================= */
+
         .contact-visual {
             position: relative;
-            padding: 10px 35px 30px 10px;
+            width: 100%;
+            max-width: 420px;
+            margin: auto;
+            padding: 10px 25px 30px 10px;
         }
 
         .contact-portrait {
-            height: 500px;
-            border-radius: 48% 48% 5px 5px / 30% 30% 5px 5px;
+            position: relative;
+            width: 100%;
+
+            /* ORIGINAL PHOTO PROPORTIONS */
+
+            aspect-ratio: 471 / 824;
+
+            border-radius: 48% 48% 5px 5px /
+                           18% 18% 5px 5px;
+
             overflow: hidden;
             border: 6px solid var(--white);
+            background: #c6b49d;
             box-shadow: var(--shadow);
         }
 
         .contact-portrait img {
+            display: block;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center;
+
+            /* FIXED IMAGE SETTINGS */
+
+            object-fit: contain;
+            object-position: center center;
         }
 
         .contact-monogram {
             position: absolute;
             right: 0;
-            bottom: 0;
+            bottom: 5px;
             background: var(--brown);
             color: var(--gold-light);
             border: 5px solid var(--white);
-            width: 125px;
-            height: 125px;
+            width: 110px;
+            height: 110px;
             display: grid;
             place-items: center;
             border-radius: 50%;
             font-family: var(--script);
-            font-size: 47px;
+            font-size: 43px;
             box-shadow: var(--shadow);
         }
 
@@ -1235,7 +1279,7 @@
         }
 
         /* =========================================
-           RESPONSIVE DESIGN
+           RESPONSIVE DESIGN - TABLETS
         ========================================= */
 
         @media (max-width: 1050px) {
@@ -1253,8 +1297,8 @@
                 gap: 35px;
             }
 
-            .portrait-frame {
-                height: 460px;
+            .hero-image {
+                max-width: 350px;
             }
 
             .about-grid {
@@ -1275,6 +1319,10 @@
             }
 
         }
+
+        /* =========================================
+           RESPONSIVE DESIGN - MOBILE
+        ========================================= */
 
         @media (max-width: 760px) {
 
@@ -1327,7 +1375,7 @@
             }
 
             .hero-text h1 {
-                font-size: clamp(95px, 23vw, 150px);
+                font-size: clamp(85px, 23vw, 150px);
             }
 
             .hero-surname {
@@ -1345,11 +1393,7 @@
             }
 
             .hero-image {
-                max-width: 330px;
-            }
-
-            .portrait-frame {
-                height: 430px;
+                max-width: 310px;
             }
 
             .portrait-label {
@@ -1411,14 +1455,19 @@
                 min-height: 250px;
             }
 
+            /* MOBILE PORTRAIT FIX */
+
             .contact-visual {
-                max-width: 430px;
+                max-width: 340px;
                 width: 100%;
                 margin: auto;
+                padding: 10px 20px 25px 10px;
             }
 
-            .contact-portrait {
-                height: 450px;
+            .contact-monogram {
+                width: 90px;
+                height: 90px;
+                font-size: 36px;
             }
 
             .contact-grid {
@@ -1442,16 +1491,8 @@
 
         @media (max-width: 400px) {
 
-            .portrait-frame {
-                height: 380px;
-            }
-
             .activity-image {
                 height: 330px;
-            }
-
-            .contact-portrait {
-                height: 390px;
             }
 
             .button {
@@ -1463,7 +1504,23 @@
                 letter-spacing: 4px;
             }
 
+            .about-card {
+                padding: 23px;
+            }
+
+            .swot-card {
+                padding: 25px;
+            }
+
+            .contact-title {
+                font-size: 65px;
+            }
+
         }
+
+        /* =========================================
+           ACCESSIBILITY
+        ========================================= */
 
         @media (prefers-reduced-motion: reduce) {
 
@@ -1497,41 +1554,59 @@
 
     <header>
 
-        <nav class="container">
+        <nav class="container" aria-label="Main navigation">
 
             <a href="#home" class="logo">
                 Daisy <span>A.</span>
             </a>
 
             <button class="menu-button"
+                    type="button"
                     id="menuButton"
-                    aria-label="Open navigation"
+                    aria-label="Toggle navigation"
                     aria-controls="navLinks"
                     aria-expanded="false">
+
                 ☰
+
             </button>
 
             <ul class="nav-links" id="navLinks">
 
-                <li><a href="#home" class="active">Home</a></li>
+                <li>
+                    <a href="#home" class="active">Home</a>
+                </li>
 
-                <li><a href="#about">About Me</a></li>
+                <li>
+                    <a href="#about">About Me</a>
+                </li>
 
-                <li><a href="#highlights">Highlights</a></li>
+                <li>
+                    <a href="#highlights">Highlights</a>
+                </li>
 
-                <li><a href="#activities">Activities</a></li>
+                <li>
+                    <a href="#activities">Activities</a>
+                </li>
 
-                <li><a href="#skills">Skills</a></li>
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
 
-                <li><a href="#video">Video</a></li>
+                <li>
+                    <a href="#video">Video</a>
+                </li>
 
-                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
 
             </ul>
 
         </nav>
 
-        <div class="scroll-progress" id="scrollProgress"></div>
+        <div class="scroll-progress"
+             id="scrollProgress"></div>
 
     </header>
 
@@ -1568,12 +1643,16 @@
                     <div class="hero-buttons">
 
                         <a href="#about" class="button">
+
                             Learn More ↓
+
                         </a>
 
                         <a href="#contact"
                            class="button button-outline">
+
                             Let's Connect ↗
+
                         </a>
 
                     </div>
@@ -1586,7 +1665,7 @@
 
                     <div class="portrait-frame">
 
-                        <!-- IMAGE 02: DAISY PORTRAIT -->
+                        <!-- FIXED MAIN PORTRAIT -->
 
                         <img src="assets/imagen_02.png"
                              alt="Daisy Alemán professional portrait"
@@ -1595,7 +1674,9 @@
                     </div>
 
                     <div class="portrait-label">
+
                         Authentic · Purposeful
+
                     </div>
 
                 </div>
@@ -1604,9 +1685,13 @@
 
             <div class="hero-decoration">
 
-                <span>Integrity · Confidence · Growth</span>
+                <span>
+                    Integrity · Confidence · Growth
+                </span>
 
-                <span>Scroll to discover ↓</span>
+                <span>
+                    Scroll to discover ↓
+                </span>
 
             </div>
 
@@ -1623,18 +1708,24 @@
                 <div class="section-header reveal">
 
                     <span class="section-label">
+
                         01 — About Me
+
                     </span>
 
                     <h2 class="section-title">
-                        Who <em>I</em> am?
+
+                        Who <em>am I?</em>
+
                     </h2>
 
                     <div class="gold-line"></div>
 
                     <p class="section-description">
+
                         My professional identity, personal values,
                         philosophy, and commitment to growth.
+
                     </p>
 
                 </div>
@@ -1653,12 +1744,18 @@
 
                         </div>
 
-                        <span class="card-index">01 / Identity</span>
+                        <span class="card-index">
+
+                            01 / Identity
+
+                        </span>
 
                         <h3>Professional Intro</h3>
 
                         <p>
+
                             Confident and ambitious professional.
+
                         </p>
 
                     </article>
@@ -1675,17 +1772,23 @@
 
                         </div>
 
-                        <span class="card-index">02 / Values</span>
+                        <span class="card-index">
+
+                            02 / Values
+
+                        </span>
 
                         <h3>Personal Identity</h3>
 
                         <p>
+
                             Integrity, self-confidence, and growth.
+
                         </p>
 
                     </article>
 
-                    <!-- PERSON -->
+                    <!-- PERSONALITY -->
 
                     <article class="about-card reveal">
 
@@ -1697,12 +1800,18 @@
 
                         </div>
 
-                        <span class="card-index">03 / Personality</span>
+                        <span class="card-index">
+
+                            03 / Personality
+
+                        </span>
 
                         <h3>Person</h3>
 
                         <p>
+
                             Authentic · Purposeful
+
                         </p>
 
                     </article>
@@ -1719,7 +1828,11 @@
 
                         </div>
 
-                        <span class="card-index">04 / Philosophy</span>
+                        <span class="card-index">
+
+                            04 / Philosophy
+
+                        </span>
 
                         <h3>Philosophy</h3>
 
@@ -1736,15 +1849,15 @@
 
                     <aside class="swot-card reveal delay-2">
 
-                        <!-- IMAGE 03: IDEA ICON -->
-
                         <img class="swot-icon"
                              src="assets/imagen_03.png"
                              alt=""
                              loading="lazy">
 
                         <span class="swot-label">
+
                             Personal Reflection
+
                         </span>
 
                         <h3>SWOT Analysis</h3>
@@ -1754,8 +1867,11 @@
                             <span class="swot-letter">S</span>
 
                             <div>
+
                                 <small>Strength</small>
+
                                 <p>Confidence</p>
+
                             </div>
 
                         </div>
@@ -1765,8 +1881,11 @@
                             <span class="swot-letter">W</span>
 
                             <div>
+
                                 <small>Weakness</small>
+
                                 <p>Perfectionism</p>
+
                             </div>
 
                         </div>
@@ -1776,8 +1895,11 @@
                             <span class="swot-letter">O</span>
 
                             <div>
+
                                 <small>Opportunity</small>
+
                                 <p>Growth</p>
+
                             </div>
 
                         </div>
@@ -1787,8 +1909,11 @@
                             <span class="swot-letter">T</span>
 
                             <div>
+
                                 <small>Threat</small>
+
                                 <p>Competition</p>
+
                             </div>
 
                         </div>
@@ -1812,11 +1937,15 @@
                 <div class="section-header reveal">
 
                     <span class="section-label">
+
                         02 — Personal Journey
+
                     </span>
 
                     <h2 class="section-title">
+
                         Highlights
+
                     </h2>
 
                     <div class="gold-line"></div>
@@ -1926,11 +2055,15 @@
                 <div class="section-header reveal">
 
                     <span class="section-label">
+
                         03 — Extracurricular Activities
+
                     </span>
 
                     <h2 class="section-title">
+
                         Activities
+
                     </h2>
 
                     <div class="gold-line"></div>
@@ -1951,6 +2084,7 @@
                     <article class="activity-card reveal">
 
                         <button class="activity-image"
+                                type="button"
                                 data-title="TECHO Volunteer"
                                 aria-label="Enlarge TECHO photograph">
 
@@ -1963,13 +2097,17 @@
                         <div class="activity-info">
 
                             <span class="activity-category">
+
                                 01 / Community
+
                             </span>
 
                             <h3>TECHO Volunteer</h3>
 
                             <p>
+
                                 Community support and solidarity.
+
                             </p>
 
                         </div>
@@ -1981,6 +2119,7 @@
                     <article class="activity-card reveal delay-1">
 
                         <button class="activity-image"
+                                type="button"
                                 data-title="Recycling Program"
                                 aria-label="Enlarge recycling photograph">
 
@@ -1993,13 +2132,17 @@
                         <div class="activity-info">
 
                             <span class="activity-category">
+
                                 02 / Environment
+
                             </span>
 
                             <h3>Recycling Program</h3>
 
                             <p>
+
                                 Promotion of environmental care.
+
                             </p>
 
                         </div>
@@ -2011,6 +2154,7 @@
                     <article class="activity-card reveal delay-2">
 
                         <button class="activity-image"
+                                type="button"
                                 data-title="Band Delegation"
                                 aria-label="Enlarge band photograph">
 
@@ -2023,13 +2167,17 @@
                         <div class="activity-info">
 
                             <span class="activity-category">
+
                                 03 / Arts
+
                             </span>
 
                             <h3>Band Delegation</h3>
 
                             <p>
+
                                 Artistic representation and discipline.
+
                             </p>
 
                         </div>
@@ -2060,7 +2208,9 @@
                 </blockquote>
 
                 <p class="quote-author">
+
                     Daisy Alemán — Personal Philosophy
+
                 </p>
 
             </div>
@@ -2078,11 +2228,15 @@
                 <div class="section-header reveal">
 
                     <span class="section-label">
+
                         04 — Professional Capabilities
+
                     </span>
 
                     <h2 class="section-title">
+
                         Skills <em>&amp;</em> Tools
+
                     </h2>
 
                     <div class="gold-line"></div>
@@ -2101,9 +2255,13 @@
 
                         <div class="skill-tags">
 
-                            <span class="skill-tag">Spanish</span>
+                            <span class="skill-tag">
+                                Spanish
+                            </span>
 
-                            <span class="skill-tag">English</span>
+                            <span class="skill-tag">
+                                English
+                            </span>
 
                         </div>
 
@@ -2120,15 +2278,21 @@
                         <div class="skill-tags">
 
                             <span class="skill-tag">
+
                                 Organization
+
                             </span>
 
                             <span class="skill-tag">
+
                                 Presentation Design
+
                             </span>
 
                             <span class="skill-tag">
+
                                 Time Management
+
                             </span>
 
                         </div>
@@ -2146,15 +2310,21 @@
                         <div class="skill-tags">
 
                             <span class="skill-tag">
+
                                 Microsoft Excel
+
                             </span>
 
                             <span class="skill-tag">
+
                                 Microsoft Word
+
                             </span>
 
                             <span class="skill-tag">
+
                                 Canva
+
                             </span>
 
                         </div>
@@ -2178,31 +2348,37 @@
                 <div class="section-header reveal">
 
                     <span class="section-label">
+
                         05 — Personal Presentation
+
                     </span>
 
                     <h2 class="section-title">
+
                         Meet <em>Me</em>
+
                     </h2>
 
                     <div class="gold-line"></div>
 
                     <p class="section-description">
+
                         A closer look at my personal and professional journey.
+
                     </p>
 
                 </div>
 
                 <div class="video-wrapper reveal">
 
-                    <!-- PLACE YOUR MP4 VIDEO HERE -->
+                    <!-- ADD YOUR MP4 VIDEO HERE -->
 
                     <video controls
                            playsinline
                            preload="none"
                            poster="assets/imagen_01.png">
 
-                        <source src="assets/Nuevo proyecto 4 [2F2B710].mp4"
+                        <source src="assets/video.mp4"
                                 type="video/mp4">
 
                         Your browser does not support HTML5 video.
@@ -2212,7 +2388,9 @@
                 </div>
 
                 <p class="video-caption reveal">
+
                     Personal Video Presentation
+
                 </p>
 
             </div>
@@ -2230,7 +2408,9 @@
                 <div class="contact-text reveal">
 
                     <span class="contact-label">
+
                         06 — Get In Touch
+
                     </span>
 
                     <h2 class="contact-title">
@@ -2262,7 +2442,9 @@
                                 <small>Gmail</small>
 
                                 <strong>
+
                                     daisy.aleman127@gmail.com
+
                                 </strong>
 
                             </div>
@@ -2285,7 +2467,9 @@
                                 <small>LinkedIn</small>
 
                                 <strong>
+
                                     daisy-alemán-47767b409
+
                                 </strong>
 
                             </div>
@@ -2305,14 +2489,16 @@
 
                 </div>
 
+                <!-- =====================================
+                     FIXED CONTACT PHOTOGRAPH
+                ====================================== -->
+
                 <div class="contact-visual reveal delay-1">
 
                     <div class="contact-portrait">
 
-                        <!-- IMAGE 02: REUSED PORTRAIT -->
-
                         <img src="assets/imagen_02.png"
-                             alt="Daisy Alemán"
+                             alt="Daisy Alemán full-length professional portrait"
                              loading="lazy">
 
                     </div>
@@ -2340,11 +2526,15 @@
         <div class="container footer-content">
 
             <a href="#home" class="footer-logo">
+
                 Daisy Alemán
+
             </a>
 
             <p class="footer-description">
+
                 Authenticity · Integrity · Growth
+
             </p>
 
             <div class="footer-links">
@@ -2367,7 +2557,7 @@
 
             <div class="copyright">
 
-                &copy; <span id="year"></span>
+                &copy; <span id="year">2026</span>
                 Daisy Alemán. All Rights Reserved.
 
             </div>
@@ -2376,9 +2566,12 @@
 
     </footer>
 
-    <!-- BACK TO TOP BUTTON -->
+    <!-- =========================================
+         BACK TO TOP BUTTON
+    ========================================== -->
 
     <button class="back-top"
+            type="button"
             id="backTop"
             aria-label="Back to top">
 
@@ -2386,13 +2579,16 @@
 
     </button>
 
-    <!-- IMAGE LIGHTBOX -->
+    <!-- =========================================
+         IMAGE LIGHTBOX
+    ========================================== -->
 
     <dialog class="lightbox"
             id="lightbox"
             aria-label="Activity photograph">
 
         <button class="lightbox-close"
+                type="button"
                 id="lightboxClose"
                 aria-label="Close image">
 
@@ -2482,18 +2678,6 @@
 
         });
 
-        window.addEventListener("resize", () => {
-
-            if (window.innerWidth > 760) {
-
-                closeMenu();
-
-            }
-
-            updateScroll();
-
-        });
-
         /* =====================================
            SCROLL PROGRESS
         ====================================== */
@@ -2517,7 +2701,10 @@
 
             const progress =
                 totalHeight > 0
-                ? Math.min(100, scrollY / totalHeight * 100)
+                ? Math.min(
+                    100,
+                    Math.max(0, scrollY / totalHeight * 100)
+                  )
                 : 0;
 
             scrollProgress.style.width =
@@ -2532,7 +2719,9 @@
 
             sections.forEach(section => {
 
-                if (section.getBoundingClientRect().top <= 150) {
+                if (
+                    section.getBoundingClientRect().top <= 150
+                ) {
 
                     current = section.id;
 
@@ -2578,6 +2767,20 @@
             updateScroll,
             { passive: true }
         );
+
+        window.addEventListener("resize", () => {
+
+            if (window.innerWidth > 760) {
+
+                closeMenu();
+
+            }
+
+            updateScroll();
+
+        });
+
+        window.addEventListener("load", updateScroll);
 
         updateScroll();
 
@@ -2690,7 +2893,21 @@
 
                     previousFocus = button;
 
-                    lightbox.showModal();
+                    if (
+                        typeof lightbox.showModal === "function"
+                    ) {
+
+                        lightbox.showModal();
+
+                    } else {
+
+                        window.open(
+                            image.src,
+                            "_blank",
+                            "noopener"
+                        );
+
+                    }
 
                 });
 
